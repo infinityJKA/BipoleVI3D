@@ -30,6 +30,12 @@ public class DungeonManager : MonoBehaviour
     [SerializeField] MinimapTile minimapTilePrefab;
 
 
+    [Header("Economics")]
+    public float LocalEconomicValue = 1f;
+    public float PlayerEconomicInfluence = 1f;
+    public float TownReptuation = 400f;
+    
+
     void Start()
     {
         gm = GameManager.gm;
@@ -84,6 +90,37 @@ public class DungeonManager : MonoBehaviour
         }
     }
 
+
+    public float MultFromReputation()
+    {
+        if (TownReptuation >= 1250) // FORSAKEN
+        {
+            return 0.33f;
+        }
+        else if (TownReptuation > 750) // DANGEROUS
+        {
+            return 0.5f;
+        }
+        else if (TownReptuation >= 550) // SHADY
+        {
+            return 0.75f;
+        }
+        else if (TownReptuation >= 250) // NEUTRAL
+        {
+            return 1f;
+        }
+        else if (TownReptuation >= 150) // SAFE
+        {
+            return 1.25f;
+        }
+        else // TRANQUIL
+        {
+            return 1.5f;
+        }
+
+
+    }
+
     public Tile GetTile(int x, int y){
         //Debug.Log("Trying to get tile "+x+","+y);
         try{
@@ -99,4 +136,20 @@ public class DungeonManager : MonoBehaviour
     public void MoveMinimapCamera(float x, float y){
         minimapCamera.transform.position = new Vector3(x,y,-11);
     }
+
+    public float EconomicMult()
+    {
+        return (LocalEconomicValue + (PlayerEconomicInfluence * 0.7f) + (MultFromReputation() * 0.9f)) / 2.6f; 
+    }
+
+    public int CalculatePrice(int basePrice, bool isBuying)
+    {
+        float m;
+        if (isBuying) m = gm.currentShop.buyMultiplier;
+        else m = gm.currentShop.sellMultiplier;
+
+        return Mathf.RoundToInt(basePrice * EconomicMult() * m);
+    }
+
+
 }

@@ -12,6 +12,9 @@ public class ShopSideButton : MonoBehaviour, ISelectHandler
     public void OnSelect(BaseEventData eventData)
     {
         shopMenu.CreateDisplay(toGenerate);
+        shopMenu.descriptionText.text = "";
+        shopMenu.nameText.text = "";
+        shopMenu.gm.dungeonPlayer.buttonSelectOnDecline = shopMenu.exitButton;
     }
 
 }

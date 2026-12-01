@@ -10,6 +10,8 @@ public class ShopItemButton : MonoBehaviour, ISelectHandler
 
     public Button button;
 
+    public GameObject previousOnBack;
+
     public ShopMenu shopMenu;
     public string initializeType;
     public bool isBuying;
@@ -25,16 +27,7 @@ public class ShopItemButton : MonoBehaviour, ISelectHandler
 
         itemNameText.text = InventorySlot.item.itemName;
 
-        int num = InventorySlot.item.value;
-
-        if (isBuying == false)
-        {
-            num = Mathf.RoundToInt( (float) num * shopMenu.gm.currentShop.sellMultiplier);
-        }
-        else
-        {
-            num = Mathf.RoundToInt(num * shopMenu.gm.currentShop.buyMultiplier);
-        }
+        int num = shopMenu.gm.dungeonPlayer.dm.CalculatePrice(InventorySlot.item.value, isBuying);
 
         string denom = "g";
         if(shopMenu.gm.currentShop.currencyType == CurrencyType.Bievil) denom = "d";
@@ -62,6 +55,7 @@ public class ShopItemButton : MonoBehaviour, ISelectHandler
     {
         //shopMenu.CreateDisplay(initializeType);
         UpdateDescription();
+        shopMenu.gm.dungeonPlayer.buttonSelectOnDecline = previousOnBack;
         shopMenu.buySellParent.SetActive(false);
         shopMenu.scrollSnapTo.SnapTo(rectTransform);
     }
@@ -73,6 +67,9 @@ public class ShopItemButton : MonoBehaviour, ISelectHandler
         shopMenu.UpdateBuySellPopup();
         EventSystem.current.SetSelectedGameObject(shopMenu.buySellFirstSelect);
         shopMenu.gm.dungeonPlayer.buttonSelectOnDecline = gameObject;
+
+        shopMenu.shopSelectionAmount = 1;
+        shopMenu.UpdateBuySellPopup();
 
 
     }

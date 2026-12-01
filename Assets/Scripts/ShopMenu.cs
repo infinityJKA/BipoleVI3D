@@ -22,16 +22,83 @@ public class ShopMenu : MonoBehaviour
     public GameObject buySellParent;
     public TMP_Text buySellText;
     public GameObject buySellFirstSelect;
-    [HideInInspector] public int buySellCount;
+    //[HideInInspector] public int buySellCount;
 
     public Image vendorPortrait;
 
     [HideInInspector] public int itemCount;
+    [HideInInspector] public int shopSelectionAmount;
 
     private void OnEnable()
     {
         gm = GameManager.gm;
     }
+
+    public void BuySellChangeAmount(int amount)
+    {
+        if (amount > 0)
+        {
+            if (!isBuying) // if selling
+            {
+                if (shopSelectionAmount + amount >= selectedItem.amount)
+                {
+                    shopSelectionAmount = selectedItem.amount;
+                }
+                else
+                {
+                    shopSelectionAmount += amount;
+                }
+            }
+            else // if buying
+            {
+                if (gm.dungeonPlayer.dm.CalculatePrice(selectedItem.item.value * (shopSelectionAmount + amount), isBuying) <= gm.GetTotalMoney(gm.currentShop.currencyType, true))
+                {
+                    shopSelectionAmount += amount;
+                }
+                else
+                {
+                    Debug.Log("Can't afford this amount!");
+                }
+            }
+
+        }
+        else
+        {
+            if (shopSelectionAmount + amount < 1)
+            {
+                shopSelectionAmount = 1;
+            }
+            else
+            {
+                shopSelectionAmount += amount;
+            }
+        }
+    
+    }
+
+    //public void GenerateBuySellText()
+    //{
+
+    //    string s = "BUYING x";
+    //    if (!isBuying)
+    //    {
+    //        s = "SELLING x";
+    //    }
+        
+    //    s = s + buySellCount + " " + selectedItem.item.itemName +" for ";
+
+    //    int num = gm.dungeonPlayer.dm.CalculatePrice(selectedItem.item.value, isBuying);
+
+    //    string denom = "g";
+    //    if (gm.currentShop.currencyType == CurrencyType.Bievil) denom = "d";
+    //    else if (gm.currentShop.currencyType == CurrencyType.Farle) denom = "y";
+    //    else if (gm.currentShop.currencyType == CurrencyType.ShadowRealm) denom = "ā́";
+
+    //    s = s + num + denom;
+
+    //    buySellText.text = s;
+
+    //}
 
     public void UpdateBuySellPopup()
     {
@@ -39,11 +106,9 @@ public class ShopMenu : MonoBehaviour
         if (isBuying) s = "BUYING";
         else s = "SELLING";
 
-        s = s + " x" + itemCount + " for ";
+        s = s + " x" + shopSelectionAmount + " "+ selectedItem.item.itemName +" for ";
 
-        int totalPrice;
-        if(isBuying) totalPrice = (int) ( (selectedItem.item.value * gm.currentShop.buyMultiplier) * buySellCount );
-        else totalPrice = (int) ( (selectedItem.item.value * gm.currentShop.sellMultiplier) * buySellCount );
+        int totalPrice = gm.dungeonPlayer.dm.CalculatePrice( (selectedItem.item.value*shopSelectionAmount), isBuying);
 
         string c;
         if(gm.currentShop.currencyType == CurrencyType.Bieace) c = "Gole";
@@ -53,7 +118,8 @@ public class ShopMenu : MonoBehaviour
 
         s = s + totalPrice + " " + c;
 
-        buySellParent.SetActive(true);
+        buySellText.text = s;
+        //buySellParent.SetActive(true);
     }
 
     public void CreateDisplay(string str)
@@ -99,6 +165,8 @@ public class ShopMenu : MonoBehaviour
                     sib.shopMenu = this;
                     sib.InventorySlot = items[i];
                     sib.isBuying = isBuying;
+
+                    sib.previousOnBack = GameManager.gm.dungeonPlayer.eventSystem.currentSelectedGameObject;
 
                     sib.UpdateGraphic();
 
