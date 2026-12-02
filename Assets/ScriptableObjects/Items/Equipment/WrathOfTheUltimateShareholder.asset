@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6a4904b6278f6140a1d491de3867821, type: 3}
+  m_Name: WrathOfTheUltimateShareholder
+  m_EditorClassIdentifier: 
+  saveId: Wrath of the Ultimate Shareholder
+  itemName: Wrath of the Ultimate Shareholder
+  itemName_jp: 
+  itemDescription: 'Equip Type: SWORD
+
+    +15% SPD, +20% ATK/LCK, +40% AGL/ACR.'
+  itemDescription_jp: 
+  itemType: 1
+  value: 999999
+  sprite: {fileID: 0}
+  restoreHP: 0
+  restoreMP: 0
+  restoreSetAmount: 0
+  targetType: 0
+  canUseInBattle: 0
+  canUseInInventory: 0
+  isAttack: 0
+  destoryOnUse: 0
+  equipmentType: 0
+  pDEF: 0
+  nDEF: 0
+  pRES: 0
+  nRES: 0
+  pATK: 0
+  nATK: 0
+  pINT: 0
+  nINT: 0
+  pAGL: 0
+  nAGL: 0
+  pACR: 0
+  nACR: 0
+  pSPD: 0
+  nSPD: 0
+  pLCK: 500
+  nLCK: 0
+  pEDR: 0
+  nEDR: 0
+  pHP: 0
+  nHP: 0
+  pMP: 0
+  nMP: 0
+  equipmentEffect: 0
+  equipmentAction:
+    actionDescription: <QUICK CUT> Costs 50% of the user's HP and MP. Peform a 7
+      PWR, +100 HIT, magical gun damage attack on a single target. Reduces the target's
+      LCK by 500%. Builds +7 BP and 150% VIZ.
+    actionDescription_jp: 
+    isUlt: 0
+    isHealing: 0
+    actionName: Quick Cut
+    actionName_jp: 
+    damageType: 1
+    damageEquipmentType: 5
+    PWR: 7
+    HIT: 100
+    setCost: 0
+    costMP: 50
+    costHP: 50
+    costBP: 0
+    gainBP: 4
+    gainVIZ: 150
+    setVIZ: 0
+    targetType: 1
+    dontTargetBodyPart: 0
+    statusConditions: []
+    addtionalStatusOnUser: []
+    attackDialogue:
+    - command: ATTACK_SINGLE_ENEMY
+      textEn: 
+      textJp: 
+      portrait: {fileID: 0}
+      commandSprite: {fileID: 0}
+      voice: 
+      choices: []
+      x: 0
+      y: 0
+      spriteName: 
+      commandSpriteName: 
+      battler: {fileID: 0}
+      obj: {fileID: -2253911629886400664, guid: fe1a7ed906c86784cb44813150592f46, type: 3}
+    sfxName: 
+    sfxVolume: 0
+  pages: []
+  pages_jp: []

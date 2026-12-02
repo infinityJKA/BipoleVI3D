@@ -19,6 +19,8 @@ public class DungeonUI : MonoBehaviour
     public Sprite[] eyeSprites;
     public CombatUI combat;
     public ShopMenu shopUI;
+    public GameObject notificationSpawner;
+    public PopupText notificationPrefab;
     public void PopupText(String s)
     {
         popupTextParent.SetActive(true);
@@ -31,6 +33,12 @@ public class DungeonUI : MonoBehaviour
         shopUI.gameObject.SetActive(false);
         dialogueBox.SetActive(false);
         
+    }
+
+    public void GenerateNotification(string text)
+    {
+        PopupText n = Instantiate(notificationPrefab, notificationSpawner.transform);
+        n.textObject.text = text;
     }
 
 }

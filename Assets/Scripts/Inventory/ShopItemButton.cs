@@ -62,6 +62,15 @@ public class ShopItemButton : MonoBehaviour, ISelectHandler
 
     public void OnClick()
     {
+        if (shopMenu.isBuying)
+        {
+            if(shopMenu.gm.dungeonPlayer.dm.CalculatePrice(InventorySlot.item.value, true) > shopMenu.gm.GetTotalMoney(shopMenu.gm.currentShop.currencyType, true))
+            {
+                shopMenu.gm.dungeonPlayer.ui.GenerateNotification("Not enough money!");
+                return;
+            }
+        }
+
         shopMenu.selectedItem = InventorySlot;
         shopMenu.buySellParent.SetActive(true);
         shopMenu.UpdateBuySellPopup();

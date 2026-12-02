@@ -29,7 +29,7 @@ MonoBehaviour:
     amount: 1
   - item: {fileID: 11400000, guid: 7d9889a493a174a4fa06b151b83563bc, type: 2}
     amount: 3
-  - item: {fileID: 11400000, guid: 7d9889a493a174a4fa06b151b83563bc, type: 2}
+  - item: {fileID: 11400000, guid: 5e8232c068b3e1842ba386ab4f67da2a, type: 2}
     amount: 3
   - item: {fileID: 11400000, guid: 7d9889a493a174a4fa06b151b83563bc, type: 2}
     amount: 3
