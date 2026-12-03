@@ -252,7 +252,7 @@ public class ShopMenu : MonoBehaviour
 
     public void InitializeMenu()
     {
-        isBuying = true;
+        isBuying = false; //this will get swapped by UpdateBuySellButton() to be true
         UpdateBuySellButton();
         GenerateMoneyText();
 

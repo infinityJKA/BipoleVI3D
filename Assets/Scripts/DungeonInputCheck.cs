@@ -77,6 +77,8 @@ public class DungeonInputCheck : MonoBehaviour
             {
                 controller.OverWorldRotate(InputManager.instance.overworldRotation);
                 if (InputManager.instance.interact) controller.Interact();
+                else if (InputManager.instance.options) controller.OpenOptions();
+                else if (InputManager.instance.menu) controller.OpenMenu();
             }
             else if (controller.inputState == DungeonInputControlState.Dialogue)
             {
