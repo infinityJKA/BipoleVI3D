@@ -34,7 +34,7 @@ public class DungeonManager : MonoBehaviour
     public float LocalEconomicValue = 1f;
     public float PlayerEconomicInfluence = 1f;
     public float TownReptuation = 400f;
-    
+    public float TownBaseIncomeTax = 2;
 
     void Start()
     {
@@ -149,6 +149,12 @@ public class DungeonManager : MonoBehaviour
         else m = gm.currentShop.sellMultiplier;
 
         return Mathf.RoundToInt(basePrice * EconomicMult() * m);
+    }
+
+    public float CalculateIncomeTax()
+    {
+        Debug.Log("tax = TownBaseIncomeTax (" + TownBaseIncomeTax + ") * Economic Mult (" + EconomicMult() + ") = " + (TownBaseIncomeTax * EconomicMult()));
+        return Mathf.Round(TownBaseIncomeTax *EconomicMult() );
     }
 
 

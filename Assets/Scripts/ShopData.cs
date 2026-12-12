@@ -7,6 +7,8 @@ using UnityEngine;
 public class ShopData : ScriptableObject
 {
     public CurrencyType currencyType;
+    public string region;
+    public String vendorName;
 
     public Sprite vendorPortrait;
 

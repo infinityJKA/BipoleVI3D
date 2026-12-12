@@ -8,7 +8,7 @@ public class ShopMenu : MonoBehaviour
 {
     [HideInInspector] public GameManager gm;
 
-    public GameObject buySellButton, exitButton;
+    public GameObject buySellButton, exitButton, confirmButton;
     public TMP_Text buySellButtonText;
     public bool isBuying = true;
 
@@ -19,15 +19,18 @@ public class ShopMenu : MonoBehaviour
     public TMP_Text nameText, descriptionText, fundsText, vendorStatusText;
 
     public InventorySlot selectedItem;
-    public GameObject buySellParent;
+    public GameObject buySellParent, cashOrCheckParent;
     public TMP_Text buySellText;
-    public GameObject buySellFirstSelect;
+    public GameObject buySellFirstSelect, cashOrCheckFirstSelect;
     //[HideInInspector] public int buySellCount;
 
     public Image vendorPortrait;
 
     [HideInInspector] public int itemCount;
     [HideInInspector] public int shopSelectionAmount;
+
+    [HideInInspector] private string lastCreatedDisplay;
+    [HideInInspector] public GameObject sideButtonSentFrom;
 
     private void OnEnable()
     {
@@ -122,6 +125,11 @@ public class ShopMenu : MonoBehaviour
         //buySellParent.SetActive(true);
     }
 
+    public void SetSideButtonSentFrom()
+    {
+        sideButtonSentFrom = GameManager.gm.dungeonPlayer.eventSystem.currentSelectedGameObject;
+    }
+
     public void CreateDisplay(string str)
     {
         ItemType itype = ItemType.NULL;
@@ -166,7 +174,7 @@ public class ShopMenu : MonoBehaviour
                     sib.InventorySlot = items[i];
                     sib.isBuying = isBuying;
 
-                    sib.previousOnBack = GameManager.gm.dungeonPlayer.eventSystem.currentSelectedGameObject;
+                    //sib.previousOnBack = GameManager.gm.dungeonPlayer.eventSystem.currentSelectedGameObject;
 
                     sib.UpdateGraphic();
 
@@ -197,29 +205,41 @@ public class ShopMenu : MonoBehaviour
                     previousButton = sib;
                 }
             }
+
+            lastCreatedDisplay = str;
         }
 
         // set other info
         string vString = "Vendor is NOT BUYING";
-        float vAmount = gm.currentShopMeta.vendorWalletCurrent / gm.currentShopMeta.vendorWallet;
-        
-        if(vAmount >= 1.5f)
+        float vAmount = (float) gm.currentShopMeta.vendorWalletCurrent / gm.currentShopMeta.vendorWallet;
+        Debug.Log("v wallet current (" + gm.currentShopMeta.vendorWalletCurrent + ")  v wallet base (" + gm.currentShopMeta.vendorWallet + ")  v amount (" + vAmount + ")");
+        Debug.Log("v amount = "+vAmount);
+
+        if(vAmount >= 5f)
+        {
+            vString = "Vendor funds are SUPERNUMERARY";
+        }
+        else if(vAmount >= 1.5f)
         {
             vString = "Vendor funds are RECREMENTITIOUS";
         }
         else if (vAmount >= 0.90f)
         {
-            vString = "Vendor funds are REPLETE";
+            vString = "Vendor funds are ASTIR";
         }
         else if (vAmount >= 0.75f)
         {
-            vString = "Vendor funds are AMPLE";
+            vString = "Vendor funds are FECUND";
         }
         else if (vAmount >= 0.5f)
         {
-            vString = "Vendor funds are MODERATE";
+            vString = "Vendor funds are GENIAL";
         }
         else if (vAmount >= 0.25f)
+        {
+            vString = "Vendor funds are LANGUID";
+        }
+        else if (vAmount > 0f)
         {
             vString = "Vendor funds are DESTITUTE";
         }
@@ -311,6 +331,85 @@ public class ShopMenu : MonoBehaviour
 
     }
 
+    public void SelectedItemAmount()
+    {
+        if (!isBuying)
+        {
+            Debug.Log("current v wallet (" + gm.currentShopMeta.vendorWalletCurrent + ")  base v wallet (" + gm.currentShopMeta.vendorWallet + ")  price (" + gm.dungeonPlayer.dm.CalculatePrice(selectedItem.item.value * shopSelectionAmount, isBuying) + ")");
+            if(gm.currentShopMeta.vendorWalletCurrent + (gm.currentShopMeta.vendorWallet*0.15) >= gm.dungeonPlayer.dm.CalculatePrice(selectedItem.item.value * shopSelectionAmount, isBuying))
+            {
+                if(gm.currentShopMeta.vendorWalletCurrent < gm.currentShopMeta.vendorWallet * 0.25f)
+                { // if only check is available
+                    AcceptCheck();
+                }
+                else
+                {
+                    cashOrCheckParent.SetActive(true);
+                    GameManager.gm.dungeonPlayer.eventSystem.SetSelectedGameObject(cashOrCheckFirstSelect);
+                    GameManager.gm.dungeonPlayer.buttonSelectOnDecline = GameManager.gm.dungeonPlayer.eventSystem.currentSelectedGameObject;
 
+                }
+            }
+            else
+            {
+                gm.dungeonPlayer.ui.GenerateNotification("Vendor can't afford!");
+            }
+        }
+    }
+
+    public void AcceptCheck()
+    {
+        gm.inventory.RemoveItem(selectedItem.item, shopSelectionAmount);
+        MoneyObject c = gm.GenerateCheck(gm.dungeonPlayer.dm.CalculatePrice(selectedItem.item.value * shopSelectionAmount, isBuying), gm.currentShop.currencyType, gm.currentShop.vendorName);
+        gm.inventory.money.Add(c);
+
+        gm.currentShopMeta.vendorWalletCurrent -= gm.dungeonPlayer.dm.CalculatePrice(selectedItem.item.value * shopSelectionAmount, isBuying);
+
+        gm.dungeonPlayer.ui.GenerateNotification("Recieved check");
+
+        cashOrCheckParent.SetActive(false);
+        buySellParent.SetActive(false);
+
+        GenerateMoneyText();
+        CreateDisplay(lastCreatedDisplay);
+        SendToDisplayButtons();
+        if(firstButton == null)
+        {
+            GameManager.gm.dungeonPlayer.eventSystem.SetSelectedGameObject(sideButtonSentFrom);
+        }
+    }
+
+    public void AcceptCash()
+    {
+        gm.inventory.RemoveItem(selectedItem.item, shopSelectionAmount);
+
+        int amount = gm.dungeonPlayer.dm.CalculatePrice(selectedItem.item.value * shopSelectionAmount, isBuying);
+
+        Debug.Log("amount before tax "+amount);
+
+        float tax = gm.dungeonPlayer.dm.CalculateIncomeTax();
+
+        Debug.Log("tax amount "+tax);
+        gm.dungeonPlayer.ui.GenerateNotification(tax+"% income tax applied");
+
+        amount = (int) ( amount - ( (float)amount * (tax/100) ) );
+
+        Debug.Log("amount after tax "+amount);
+
+        gm.GenerateAndAddMoney(amount, gm.currentShop.region);
+
+        gm.currentShopMeta.vendorWalletCurrent -= amount;
+
+        cashOrCheckParent.SetActive(false);
+        buySellParent.SetActive(false);
+
+        GenerateMoneyText();
+        CreateDisplay(lastCreatedDisplay);
+        SendToDisplayButtons();
+        if(firstButton == null)
+        {
+            GameManager.gm.dungeonPlayer.eventSystem.SetSelectedGameObject(sideButtonSentFrom);
+        }
+    }
 
 }

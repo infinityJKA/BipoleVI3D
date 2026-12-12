@@ -10,7 +10,7 @@ public class ShopItemButton : MonoBehaviour, ISelectHandler
 
     public Button button;
 
-    public GameObject previousOnBack;
+    //public GameObject previousOnBack;
 
     public ShopMenu shopMenu;
     public string initializeType;
@@ -55,7 +55,8 @@ public class ShopItemButton : MonoBehaviour, ISelectHandler
     {
         //shopMenu.CreateDisplay(initializeType);
         UpdateDescription();
-        shopMenu.gm.dungeonPlayer.buttonSelectOnDecline = previousOnBack;
+        //shopMenu.gm.dungeonPlayer.buttonSelectOnDecline = previousOnBack;
+        shopMenu.gm.dungeonPlayer.buttonSelectOnDecline = shopMenu.sideButtonSentFrom;
         shopMenu.buySellParent.SetActive(false);
         shopMenu.scrollSnapTo.SnapTo(rectTransform);
     }

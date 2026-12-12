@@ -291,6 +291,8 @@ public class GameManager : MonoBehaviour
 
 		Debug.Log("Game saved to " + path);
 
+		dungeonPlayer.ui.GenerateNotification("Saved game to slot " + num);
+
 	}
 
 	public void LoadSaveData(int num)
@@ -396,6 +398,8 @@ public class GameManager : MonoBehaviour
 			Debug.Log("No temp data to override...");
 
 		}
+
+		dungeonPlayer.ui.GenerateNotification("Loaded save slot " + num);
 
     }
 
@@ -743,6 +747,36 @@ public class GameManager : MonoBehaviour
 
 
 		return generated;
+	}
+
+	public void GenerateAndAddMoney(int amount, string region)
+	{
+		//amount = Math.Abs(amount);
+
+		Debug.Log("GenerateAndAddMoney(" + amount + ", " + region + ")");
+
+		List<MoneyObject> moneyToAdd = GenerateMoney(amount, region);
+
+		foreach(MoneyObject m in moneyToAdd)
+		{
+			inventory.money.Add(m);
+		}
+	}
+
+	public MoneyObject GenerateCheck(int value, CurrencyType currencyType, String from)
+	{
+		Debug.Log("GenerateCheck(" + value + ", " + currencyType + ", " + from + ")");
+
+		MoneyObject toAdd = new MoneyObject();
+		toAdd.itemName = "Check from "+from;
+		toAdd.itemDescription = "A check for "+value+" "+currencyType.ToString()+" from "+from+".";
+		toAdd.value = value;
+		toAdd.mintYear = 0;
+		toAdd.condition = 80f;
+		toAdd.moneyType = MoneyType.Check;
+		Debug.Log("Generated " + toAdd.itemName);
+
+		return toAdd;
 	}
 
 	public int GetTotalMoney(CurrencyType currencyType, bool excludeFavorited)
