@@ -21,7 +21,9 @@ public class ShopMenu : MonoBehaviour
     public InventorySlot selectedItem;
     public GameObject buySellParent, cashOrCheckParent;
     public TMP_Text buySellText;
-    public GameObject buySellFirstSelect, cashOrCheckFirstSelect;
+    public GameObject buySellFirstSelect, cashOrCheckFirstSelect, payFirstSelect, payBackSelect;
+    public ShopMenuPay payParent;
+
     //[HideInInspector] public int buySellCount;
 
     public Image vendorPortrait;
@@ -353,6 +355,20 @@ public class ShopMenu : MonoBehaviour
             else
             {
                 gm.dungeonPlayer.ui.GenerateNotification("Vendor can't afford!");
+            }
+        }
+        else // this means the player is buying an item instead of selling
+        {
+            if(gm.dungeonPlayer.dm.CalculatePrice(selectedItem.item.value * shopSelectionAmount, isBuying) > gm.GetTotalMoney(gm.currentShop.currencyType, true))
+            {
+                gm.dungeonPlayer.ui.GenerateNotification("You can't afford!");
+            }
+            else
+            {
+                payParent.gameObject.SetActive(true);
+                payParent.amountNeeded = gm.dungeonPlayer.dm.CalculatePrice(selectedItem.item.value * shopSelectionAmount, isBuying);
+                GameManager.gm.dungeonPlayer.buttonSelectOnDecline = payBackSelect;
+                GameManager.gm.dungeonPlayer.eventSystem.SetSelectedGameObject(payFirstSelect);
             }
         }
     }
