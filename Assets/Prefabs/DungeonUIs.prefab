@@ -3188,9 +3188,9 @@ RectTransform:
   - {fileID: 5720968082894355914}
   m_Father: {fileID: 1130066895742630895}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 128.18256, y: -214.2031}
   m_SizeDelta: {x: 253.8387, y: 51.7646}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7305199645886190542
@@ -3274,7 +3274,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 9053082085499923038}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1334689456699369755}
+        m_TargetAssemblyTypeName: ShopMenuPay, Assembly-CSharp
+        m_MethodName: CancelButtonClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1038826570017131553
 GameObject:
   m_ObjectHideFlags: 0
@@ -7659,9 +7671,9 @@ RectTransform:
   - {fileID: 1769289181050117425}
   m_Father: {fileID: 1130066895742630895}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 128.18256, y: -151.4295}
   m_SizeDelta: {x: 253.8387, y: 51.7646}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4272766924234398776
@@ -7745,7 +7757,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2618285777361637004}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1334689456699369755}
+        m_TargetAssemblyTypeName: ShopMenuPay, Assembly-CSharp
+        m_MethodName: AutoButtonClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2382681625126411314
 GameObject:
   m_ObjectHideFlags: 0
@@ -11394,7 +11418,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1aa08ab6e0800fa44ae55d278d1423e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Content: {fileID: 3518159388944519629}
+  m_Content: {fileID: 5118585100169118472}
   m_Horizontal: 0
   m_Vertical: 1
   m_MovementType: 0
@@ -11402,7 +11426,7 @@ MonoBehaviour:
   m_Inertia: 1
   m_DecelerationRate: 0.135
   m_ScrollSensitivity: 1
-  m_Viewport: {fileID: 3353596328296052407}
+  m_Viewport: {fileID: 2578197853809451160}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 0}
   m_HorizontalScrollbarVisibility: 0
@@ -13454,6 +13478,7 @@ MonoBehaviour:
   cashOrCheckFirstSelect: {fileID: 4078441157412919176}
   payFirstSelect: {fileID: 6823510677466504454}
   payBackSelect: {fileID: 1002865893893255735}
+  lastClickedShopItemButton: {fileID: 0}
   payParent: {fileID: 1334689456699369755}
   vendorPortrait: {fileID: 7583312242115859030}
   itemCount: 0
@@ -15786,9 +15811,9 @@ RectTransform:
   - {fileID: 752879502319330141}
   m_Father: {fileID: 1130066895742630895}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 128.18256, y: -88.6559}
   m_SizeDelta: {x: 253.8387, y: 51.7646}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2458634692382990678
@@ -15872,7 +15897,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2844855898930133226}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1334689456699369755}
+        m_TargetAssemblyTypeName: ShopMenuPay, Assembly-CSharp
+        m_MethodName: ConfirmButtonClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4901748839276517042
 GameObject:
   m_ObjectHideFlags: 0
@@ -20675,14 +20712,14 @@ GameObject:
   m_Component:
   - component: {fileID: 5868881531636143390}
   - component: {fileID: 1334689456699369755}
-  - component: {fileID: 8992081921479186643}
+  - component: {fileID: 6838235817207723844}
   m_Layer: 5
   m_Name: ShopMenuPay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5868881531636143390
 RectTransform:
   m_ObjectHideFlags: 0
@@ -20721,13 +20758,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   selectedText: {fileID: 1914820989705054499}
   parentSpawnUnder: {fileID: 5727348278312262853}
+  cancelButton: {fileID: 7737317358065140453}
   shopMenu: {fileID: 3309596868406797801}
-  scrollSnapTo: {fileID: 8992081921479186643}
+  scrollSnapTo: {fileID: 6838235817207723844}
   amountSelected: 0
   amountNeeded: 0
   prefab: {fileID: 4895757213787128788, guid: 65e21544e58ca6b4882e3e5f2f93fa31, type: 3}
   selectedCoins: []
---- !u!114 &8992081921479186643
+--- !u!114 &6838235817207723844
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -20743,7 +20781,7 @@ MonoBehaviour:
   contentPanel: {fileID: 6832682876144663023}
   contentHeight: {fileID: 9132757404124101665}
   viewport: {fileID: 0}
-  paddingTop: 10
+  paddingTop: 0
   paddingBottom: 10
 --- !u!1 &6590114140286741256
 GameObject:
@@ -21272,9 +21310,9 @@ RectTransform:
   - {fileID: 7451482562685333770}
   m_Father: {fileID: 1130066895742630895}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 128.18256, y: -25.8823}
   m_SizeDelta: {x: 253.8387, y: 51.7646}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6411086672953652904
@@ -21358,7 +21396,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6014892194574809271}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1334689456699369755}
+        m_TargetAssemblyTypeName: ShopMenuPay, Assembly-CSharp
+        m_MethodName: SendToDisplayButtons
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6902183285028064790
 GameObject:
   m_ObjectHideFlags: 0
@@ -27392,7 +27442,7 @@ MonoBehaviour:
   m_Inertia: 1
   m_DecelerationRate: 0.135
   m_ScrollSensitivity: 1
-  m_Viewport: {fileID: 5062462327825423465}
+  m_Viewport: {fileID: 9132757404124101665}
   m_HorizontalScrollbar: {fileID: 0}
   m_VerticalScrollbar: {fileID: 0}
   m_HorizontalScrollbarVisibility: 0
@@ -27946,7 +27996,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Equpment
+  m_text: Equipment
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 07a21c184293d984bb338e5f28f81795, type: 2}
   m_sharedMaterial: {fileID: -8784925539729039011, guid: 07a21c184293d984bb338e5f28f81795, type: 2}

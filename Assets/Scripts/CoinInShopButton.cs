@@ -7,7 +7,7 @@ using UnityEngine.EventSystems;
 using Unity.VisualScripting;
 
 
-public class CoinInShopButton : MonoBehaviour
+public class CoinInShopButton : MonoBehaviour, ISelectHandler
 {
     public TMP_Text nameText;//, yearText;
     public GameObject selected;
@@ -46,12 +46,14 @@ public class CoinInShopButton : MonoBehaviour
         {
             moneyObject.selected = false;
             selected.SetActive(false);
+            shopMenuPay.amountSelected -= moneyObject.value;
             shopMenuPay.selectedCoins.Remove(moneyObject);
         }
         else
         {
             moneyObject.selected = true;
             selected.SetActive(true);
+            shopMenuPay.amountSelected += moneyObject.value;
             shopMenuPay.selectedCoins.Add(moneyObject);
         }
 

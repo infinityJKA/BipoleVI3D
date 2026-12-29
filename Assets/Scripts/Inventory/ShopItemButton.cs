@@ -77,6 +77,7 @@ public class ShopItemButton : MonoBehaviour, ISelectHandler
         shopMenu.UpdateBuySellPopup();
         EventSystem.current.SetSelectedGameObject(shopMenu.buySellFirstSelect);
         shopMenu.gm.dungeonPlayer.buttonSelectOnDecline = gameObject;
+        shopMenu.lastClickedShopItemButton = gameObject;
 
         shopMenu.shopSelectionAmount = 1;
         shopMenu.UpdateBuySellPopup();

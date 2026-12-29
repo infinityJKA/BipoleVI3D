@@ -21,7 +21,7 @@ public class ShopMenu : MonoBehaviour
     public InventorySlot selectedItem;
     public GameObject buySellParent, cashOrCheckParent;
     public TMP_Text buySellText;
-    public GameObject buySellFirstSelect, cashOrCheckFirstSelect, payFirstSelect, payBackSelect;
+    public GameObject buySellFirstSelect, cashOrCheckFirstSelect, payFirstSelect, payBackSelect, lastClickedShopItemButton;
     public ShopMenuPay payParent;
 
     //[HideInInspector] public int buySellCount;
@@ -212,6 +212,23 @@ public class ShopMenu : MonoBehaviour
         }
 
         // set other info
+        UpdateVendorStatusText();
+
+        if(str != "NONE"){
+            // set first button's navigation up to the last button
+            if (firstButton != null)
+            {
+                Navigation nav = firstButton.button.navigation;
+                nav.selectOnUp = parentSpawnUnder.transform.GetChild(parentSpawnUnder.transform.childCount - 1).GetComponent<ShopItemButton>().button;
+                firstButton.button.navigation = nav;
+            }
+
+        }
+        //SendToDisplayButtons();
+    }
+
+    public void UpdateVendorStatusText()
+    {
         string vString = "Vendor is NOT BUYING";
         float vAmount = (float) gm.currentShopMeta.vendorWalletCurrent / gm.currentShopMeta.vendorWallet;
         Debug.Log("v wallet current (" + gm.currentShopMeta.vendorWalletCurrent + ")  v wallet base (" + gm.currentShopMeta.vendorWallet + ")  v amount (" + vAmount + ")");
@@ -247,18 +264,6 @@ public class ShopMenu : MonoBehaviour
         }
 
         vendorStatusText.text = vString;
-
-        if(str != "NONE"){
-            // set first button's navigation up to the last button
-            if (firstButton != null)
-            {
-                Navigation nav = firstButton.button.navigation;
-                nav.selectOnUp = parentSpawnUnder.transform.GetChild(parentSpawnUnder.transform.childCount - 1).GetComponent<ShopItemButton>().button;
-                firstButton.button.navigation = nav;
-            }
-
-        }
-        //SendToDisplayButtons();
     }
 
     public void GenerateMoneyText()
@@ -365,8 +370,8 @@ public class ShopMenu : MonoBehaviour
             }
             else
             {
-                payParent.gameObject.SetActive(true);
                 payParent.amountNeeded = gm.dungeonPlayer.dm.CalculatePrice(selectedItem.item.value * shopSelectionAmount, isBuying);
+                payParent.gameObject.SetActive(true);
                 GameManager.gm.dungeonPlayer.buttonSelectOnDecline = payBackSelect;
                 GameManager.gm.dungeonPlayer.eventSystem.SetSelectedGameObject(payFirstSelect);
             }
